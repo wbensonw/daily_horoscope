@@ -1,0 +1,7 @@
+.env
+**/.env
+!.env.example
+!**/.env.example
+skyfield-data/
+de421.bsp
+horoscope.log

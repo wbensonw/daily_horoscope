@@ -1,0 +1,255 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aura.local/schema/daily_horoscope.schema.json",
+  "title": "星語每日運勢",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "date",
+    "timezone",
+    "generatedAt",
+    "sky",
+    "signs",
+    "recent"
+  ],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "timezone": { "type": "string", "minLength": 1 },
+    "generatedAt": { "type": "string", "minLength": 1 },
+    "sky": { "$ref": "#/$defs/sky" },
+    "signs": { "$ref": "#/$defs/signs" },
+    "recent": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 7,
+      "items": { "$ref": "#/$defs/recentDay" }
+    }
+  },
+  "$defs": {
+    "signId": {
+      "type": "string",
+      "enum": [
+        "aries",
+        "taurus",
+        "gemini",
+        "cancer",
+        "leo",
+        "virgo",
+        "libra",
+        "scorpio",
+        "sagittarius",
+        "capricorn",
+        "aquarius",
+        "pisces"
+      ]
+    },
+    "score": { "type": "integer", "minimum": 1, "maximum": 5 },
+    "paletteName": {
+      "type": "string",
+      "enum": [
+        "霧霾藍",
+        "豆沙粉",
+        "灰綠",
+        "燕麥米",
+        "灰紫",
+        "霧玫瑰",
+        "淺卡其",
+        "灰藍",
+        "奶油杏",
+        "鼠尾草綠",
+        "淡紫灰",
+        "暖石灰"
+      ]
+    },
+    "paletteHex": {
+      "type": "string",
+      "enum": [
+        "#8FA4B5",
+        "#C4A4A4",
+        "#A3B5A0",
+        "#D9CBB8",
+        "#B7A8C4",
+        "#D4B2B2",
+        "#C2B49A",
+        "#9AABBE",
+        "#E2CDB5",
+        "#9AAE9A",
+        "#C5B8C9",
+        "#B7A99A"
+      ]
+    },
+    "sky": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sunSign",
+        "moonSign",
+        "moonPhase",
+        "moonPhaseName",
+        "moonIllumination"
+      ],
+      "properties": {
+        "sunSign": { "$ref": "#/$defs/signId" },
+        "moonSign": { "$ref": "#/$defs/signId" },
+        "moonPhase": {
+          "type": "string",
+          "enum": [
+            "new",
+            "waxing_crescent",
+            "first_quarter",
+            "waxing_gibbous",
+            "full",
+            "waning_gibbous",
+            "last_quarter",
+            "waning_crescent"
+          ]
+        },
+        "moonPhaseName": {
+          "type": "string",
+          "enum": [
+            "新月",
+            "峨眉月",
+            "上弦月",
+            "盈凸月",
+            "滿月",
+            "虧凸月",
+            "下弦月",
+            "殘月"
+          ]
+        },
+        "moonIllumination": { "type": "number", "minimum": 0, "maximum": 1 }
+      }
+    },
+    "sign": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "dateRange",
+        "overall",
+        "love",
+        "career",
+        "wealth",
+        "health",
+        "luckyColor",
+        "luckyNumber",
+        "summary",
+        "loveText",
+        "careerText",
+        "wealthText",
+        "healthText",
+        "do",
+        "dont",
+        "icebreaker",
+        "cautions"
+      ],
+      "properties": {
+        "name": { "type": "string", "minLength": 2 },
+        "dateRange": { "type": "string", "minLength": 3 },
+        "overall": { "$ref": "#/$defs/score" },
+        "love": { "$ref": "#/$defs/score" },
+        "career": { "$ref": "#/$defs/score" },
+        "wealth": { "$ref": "#/$defs/score" },
+        "health": { "$ref": "#/$defs/score" },
+        "luckyColor": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["name", "hex"],
+          "properties": {
+            "name": { "$ref": "#/$defs/paletteName" },
+            "hex": { "$ref": "#/$defs/paletteHex" }
+          },
+          "oneOf": [
+            { "properties": { "name": { "const": "霧霾藍" }, "hex": { "const": "#8FA4B5" } } },
+            { "properties": { "name": { "const": "豆沙粉" }, "hex": { "const": "#C4A4A4" } } },
+            { "properties": { "name": { "const": "灰綠" }, "hex": { "const": "#A3B5A0" } } },
+            { "properties": { "name": { "const": "燕麥米" }, "hex": { "const": "#D9CBB8" } } },
+            { "properties": { "name": { "const": "灰紫" }, "hex": { "const": "#B7A8C4" } } },
+            { "properties": { "name": { "const": "霧玫瑰" }, "hex": { "const": "#D4B2B2" } } },
+            { "properties": { "name": { "const": "淺卡其" }, "hex": { "const": "#C2B49A" } } },
+            { "properties": { "name": { "const": "灰藍" }, "hex": { "const": "#9AABBE" } } },
+            { "properties": { "name": { "const": "奶油杏" }, "hex": { "const": "#E2CDB5" } } },
+            { "properties": { "name": { "const": "鼠尾草綠" }, "hex": { "const": "#9AAE9A" } } },
+            { "properties": { "name": { "const": "淡紫灰" }, "hex": { "const": "#C5B8C9" } } },
+            { "properties": { "name": { "const": "暖石灰" }, "hex": { "const": "#B7A99A" } } }
+          ]
+        },
+        "luckyNumber": { "type": "integer", "minimum": 1, "maximum": 9 },
+        "summary": { "type": "string", "minLength": 8 },
+        "loveText": { "type": "string", "minLength": 8 },
+        "careerText": { "type": "string", "minLength": 8 },
+        "wealthText": { "type": "string", "minLength": 8 },
+        "healthText": { "type": "string", "minLength": 8 },
+        "do": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 3,
+          "items": { "type": "string", "minLength": 2 }
+        },
+        "dont": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 3,
+          "items": { "type": "string", "minLength": 2 }
+        },
+        "icebreaker": { "type": "string", "minLength": 4 },
+        "cautions": {
+          "type": "array",
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["with", "note"],
+            "properties": {
+              "with": { "$ref": "#/$defs/signId" },
+              "note": { "type": "string", "minLength": 4 }
+            }
+          }
+        }
+      }
+    },
+    "signs": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "aries",
+        "taurus",
+        "gemini",
+        "cancer",
+        "leo",
+        "virgo",
+        "libra",
+        "scorpio",
+        "sagittarius",
+        "capricorn",
+        "aquarius",
+        "pisces"
+      ],
+      "properties": {
+        "aries": { "$ref": "#/$defs/sign" },
+        "taurus": { "$ref": "#/$defs/sign" },
+        "gemini": { "$ref": "#/$defs/sign" },
+        "cancer": { "$ref": "#/$defs/sign" },
+        "leo": { "$ref": "#/$defs/sign" },
+        "virgo": { "$ref": "#/$defs/sign" },
+        "libra": { "$ref": "#/$defs/sign" },
+        "scorpio": { "$ref": "#/$defs/sign" },
+        "sagittarius": { "$ref": "#/$defs/sign" },
+        "capricorn": { "$ref": "#/$defs/sign" },
+        "aquarius": { "$ref": "#/$defs/sign" },
+        "pisces": { "$ref": "#/$defs/sign" }
+      }
+    },
+    "recentDay": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["date", "summary"],
+      "properties": {
+        "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "summary": { "type": "string", "minLength": 4 }
+      }
+    }
+  }
+}
